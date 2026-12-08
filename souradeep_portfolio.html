@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio of Souradeep Chakraborty, a Computer Science and Engineering student." />
+  <title>Souradeep Chakraborty | Student Developer</title>
+  <style>
+    :root {
+      --bg: #080d18;
+      --surface: #101a2b;
+      --surface-2: #131f33;
+      --text: #edf4ff;
+      --muted: #9aabc4;
+      --blue: #59a8ff;
+      --cyan: #5ce1e6;
+      --purple: #9b8cff;
+      --line: rgba(160, 190, 230, .15);
+      --glow: 0 0 35px rgba(67, 148, 255, .16);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      background: radial-gradient(ellipse at 80% 0%, rgba(49, 91, 160, .18), transparent 34%),
+                  radial-gradient(ellipse at 0% 45%, rgba(75, 55, 145, .12), transparent 30%), var(--bg);
+      color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1100px, calc(100% - 44px)); margin: 0 auto; }
+    .nav-wrap { position: sticky; top: 0; z-index: 20; background: rgba(8, 13, 24, .82); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 800; letter-spacing: -.04em; font-size: 1.08rem; }
+    .brand span { color: var(--cyan); }
+    .nav-links { display: flex; align-items: center; gap: 28px; list-style: none; color: var(--muted); font-size: .92rem; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--cyan); }
+    .nav-cta { border: 1px solid rgba(92, 225, 230, .4); padding: 9px 15px; border-radius: 999px; color: var(--cyan); font-size: .88rem; }
+    .hero { min-height: 660px; display: grid; grid-template-columns: 1.35fr .85fr; align-items: center; gap: 60px; padding: 92px 0 100px; }
+    .eyebrow { color: var(--cyan); text-transform: uppercase; letter-spacing: .17em; font-size: .75rem; font-weight: 800; margin-bottom: 18px; }
+    h1 { font-size: clamp(2.7rem, 6vw, 5rem); line-height: 1.04; letter-spacing: -.065em; max-width: 720px; }
+    h1 .gradient { background: linear-gradient(100deg, var(--blue), var(--cyan) 58%, var(--purple)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero-copy { max-width: 650px; color: var(--muted); font-size: 1.06rem; margin: 25px 0 30px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 19px; border-radius: 11px; font-weight: 700; font-size: .92rem; transition: transform .2s, box-shadow .2s, background .2s; }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary { background: linear-gradient(110deg, #398df0, #4acbd7); color: #06111e; box-shadow: 0 8px 28px rgba(57, 141, 240, .22); }
+    .btn-secondary { border: 1px solid var(--line); color: var(--text); background: rgba(255,255,255,.025); }
+    .profile-panel { position: relative; padding: 28px; border: 1px solid rgba(111, 172, 255, .24); border-radius: 24px; background: linear-gradient(145deg, rgba(23, 41, 68, .94), rgba(12, 20, 35, .95)); box-shadow: var(--glow); overflow: hidden; }
+    .profile-panel:before { content: ""; position: absolute; width: 220px; height: 220px; border-radius: 50%; background: rgba(73, 174, 255, .12); filter: blur(35px); top: -100px; right: -80px; }
+    .avatar { width: 74px; height: 74px; display: grid; place-items: center; border-radius: 20px; background: linear-gradient(135deg, #398df0, #8c7cff); color: white; font-size: 1.7rem; font-weight: 900; margin-bottom: 24px; position: relative; }
+    .profile-panel h2 { font-size: 1.3rem; margin-bottom: 5px; position: relative; }
+    .profile-panel .sub { color: var(--muted); font-size: .9rem; margin-bottom: 25px; position: relative; }
+    .detail { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); font-size: .88rem; }
+    .detail span:first-child { color: var(--muted); }
+    .detail strong { text-align: right; font-weight: 650; }
+    section { padding: 88px 0; }
+    .section-head { max-width: 650px; margin-bottom: 35px; }
+    .section-kicker { color: var(--cyan); text-transform: uppercase; letter-spacing: .16em; font-size: .72rem; font-weight: 800; margin-bottom: 10px; }
+    h2.section-title { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; letter-spacing: -.045em; }
+    .section-intro { color: var(--muted); margin-top: 13px; }
+    .about-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 24px; }
+    .panel { background: rgba(16, 26, 43, .78); border: 1px solid var(--line); border-radius: 18px; padding: 26px; }
+    .panel p { color: var(--muted); }
+    .interest-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+    .interest { border: 1px solid var(--line); background: rgba(255,255,255,.025); border-radius: 12px; padding: 13px; color: #dbe9ff; font-size: .9rem; }
+    .interest b { color: var(--cyan); margin-right: 8px; }
+    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 17px; }
+    .project-card { background: linear-gradient(145deg, rgba(18, 31, 51, .95), rgba(12, 20, 34, .95)); border: 1px solid var(--line); border-radius: 17px; padding: 23px; transition: transform .22s, border-color .22s, box-shadow .22s; }
+    .project-card:hover { transform: translateY(-5px); border-color: rgba(92, 225, 230, .42); box-shadow: var(--glow); }
+    .project-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 15px; }
+    .project-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; color: var(--cyan); background: rgba(92, 225, 230, .1); font-size: 1.15rem; }
+    .project-number { color: #7186a5; font-size: .75rem; letter-spacing: .1em; }
+    .project-card h3 { font-size: 1.08rem; margin-bottom: 9px; }
+    .project-card p { color: var(--muted); font-size: .91rem; min-height: 72px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
+    .tag { border: 1px solid rgba(89, 168, 255, .2); background: rgba(89, 168, 255, .07); color: #a9d2ff; border-radius: 999px; padding: 5px 9px; font-size: .72rem; }
+    .skills-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .skills-layout h3 { font-size: 1.08rem; margin-bottom: 17px; }
+    .skill-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill-chip { padding: 10px 13px; border-radius: 10px; background: rgba(255,255,255,.035); border: 1px solid var(--line); color: #dce9fb; font-size: .88rem; }
+    .interest-chip { border-color: rgba(155, 140, 255, .25); background: rgba(155, 140, 255, .07); color: #d4ccff; }
+    .note { color: var(--muted); font-size: .85rem; margin-top: 16px; }
+    .contact-box { display: flex; justify-content: space-between; align-items: center; gap: 30px; padding: 34px; border-radius: 22px; border: 1px solid rgba(92, 225, 230, .23); background: linear-gradient(120deg, rgba(24, 48, 77, .9), rgba(35, 29, 68, .7)); box-shadow: var(--glow); }
+    .contact-box p { color: #b4c4dc; max-width: 570px; margin-top: 10px; }
+    .socials { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .social-link { display: inline-flex; padding: 9px 13px; border: 1px solid rgba(190, 215, 255, .2); border-radius: 10px; font-size: .86rem; color: #dceaff; transition: background .2s, border-color .2s; }
+    .social-link:hover { background: rgba(92, 225, 230, .1); border-color: var(--cyan); }
+    footer { border-top: 1px solid var(--line); padding: 24px 0; color: #71839d; font-size: .82rem; text-align: center; }
+    .muted-small { color: var(--muted); font-size: .82rem; }
+    @media (max-width: 780px) {
+      .nav-links { gap: 15px; font-size: .83rem; }
+      .nav-cta { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 35px; padding: 75px 0; min-height: auto; }
+      .profile-panel { max-width: 520px; }
+      .about-grid, .skills-layout { grid-template-columns: 1fr; }
+      .project-grid { grid-template-columns: 1fr; }
+      .project-card p { min-height: 0; }
+      .contact-box { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 480px) {
+      .container { width: min(100% - 30px, 1100px); }
+      nav { min-height: 64px; }
+      .nav-links { gap: 11px; font-size: .76rem; }
+      .brand { font-size: .95rem; }
+      section { padding: 68px 0; }
+      .interest-list { grid-template-columns: 1fr; }
+      .panel, .project-card { padding: 20px; }
+      .contact-box { padding: 24px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="container" aria-label="Main navigation">
+      <a class="brand" href="#home">SC<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a class="nav-cta" href="#contact">Let's connect ↗</a>
+    </nav>
+  </div>
+
+  <main>
+    <header class="container hero" id="home">
+      <div>
+        <div class="eyebrow">Computer Science Student · Developer in Progress</div>
+        <h1>Hi, I'm <span class="gradient">Souradeep.</span><br />I like building things with code.</h1>
+        <p class="hero-copy">I'm a third-semester Computer Science and Engineering student exploring software development, practical problem-solving, and the technologies behind interactive digital experiences.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">Explore my work <span aria-hidden="true">&nbsp;↗</span></a>
+          <a class="btn btn-secondary" href="#about">More about me</a>
+        </div>
+      </div>
+      <aside class="profile-panel" aria-label="Academic profile">
+        <div class="avatar" aria-hidden="true">SC</div>
+        <h2>Souradeep Chakraborty</h2>
+        <p class="sub">Student · Computer Science &amp; Engineering</p>
+        <div class="detail"><span>SRN</span><strong>R25EF270</strong></div>
+        <div class="detail"><span>Semester</span><strong>3rd Semester</strong></div>
+        <div class="detail"><span>Section</span><strong>F</strong></div>
+        <div class="detail"><span>Focus</span><strong>Learning by building</strong></div>
+      </aside>
+    </header>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">01 / About</div>
+          <h2 class="section-title">Curious about how technology works — and what I can create with it.</h2>
+        </div>
+        <div class="about-grid">
+          <div class="panel">
+            <p>I'm an enthusiastic Computer Science and Engineering student interested in building scalable and sustainable systems. I enjoy exploring new technologies, developing my programming skills, and learning through practical projects.</p>
+            <p style="margin-top:14px;">So far, my learning journey has included setting up a development environment, writing introductory C programs, working with Git and GitHub, and collaborating on coding activities. I'm continuing to strengthen my foundations one project at a time.</p>
+          </div>
+          <div class="panel">
+            <h3 style="font-size:1.05rem;">What I'm interested in</h3>
+            <div class="interest-list">
+              <div class="interest"><b>⌘</b>Cybersecurity</div>
+              <div class="interest"><b>▣</b>Video game development</div>
+              <div class="interest"><b>◈</b>Computer graphics</div>
+              <div class="interest"><b>✳</b>Technical arts</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">02 / Projects &amp; Activities</div>
+          <h2 class="section-title">Learning through hands-on work.</h2>
+          <p class="section-intro">A collection of coursework activities and practice that have helped me get more comfortable with development tools, programming, and collaboration.</p>
+        </div>
+        <div class="project-grid">
+          <article class="project-card">
+            <div class="project-top"><div class="project-icon">⌘</div><span class="project-number">ACTIVITY 01</span></div>
+            <h3>Hello World &amp; Development Environment</h3>
+            <p>Set up Visual Studio Code, explored the development environment, and learned basic Git commands while getting started with programming.</p>
+            <div class="tags"><span class="tag">VS Code</span><span class="tag">Git</span><span class="tag">Getting Started</span></div>
+          </article>
+          <article class="project-card">
+            <div class="project-top"><div class="project-icon">C</div><span class="project-number">ACTIVITY 02</span></div>
+            <h3>C Programming Setup</h3>
+            <p>Configured a C programming environment in VS Code and wrote basic programs to check that the compiler and development setup were working.</p>
+            <div class="tags"><span class="tag">C</span><span class="tag">VS Code</span><span class="tag">Compiler Setup</span></div>
+          </article>
+          <article class="project-card">
+            <div class="project-top"><div class="project-icon">✧</div><span class="project-number">ACTIVITY 03</span></div>
+            <h3>VS Code Extensions</h3>
+            <p>Explored editor extensions such as Prettier and Code Runner to understand how tools can make everyday coding more convenient and consistent.</p>
+            <div class="tags"><span class="tag">Prettier</span><span class="tag">Code Runner</span><span class="tag">Workflow</span></div>
+          </article>
+          <article class="project-card">
+            <div class="project-top"><div class="project-icon">⑂</div><span class="project-number">ACTIVITY 04</span></div>
+            <h3>GitHub Integration</h3>
+            <p>Created a GitHub repository, cloned it locally, connected it with VS Code, and practised pushing code to a remote repository.</p>
+            <div class="tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Version Control</span></div>
+          </article>
+          <article class="project-card">
+            <div class="project-top"><div class="project-icon">⟷</div><span class="project-number">COLLABORATION</span></div>
+            <h3>Pair Programming Collaboration</h3>
+            <p>Practised collaborative programming and teamwork, learning to approach coding tasks with shared discussion, coordination, and communication.</p>
+            <div class="tags"><span class="tag">Pair Programming</span><span class="tag">Teamwork</span><span class="tag">Collaboration</span></div>
+          </article>
+          <article class="project-card">
+            <div class="project-top"><div class="project-icon">{ }</div><span class="project-number">PRACTICE</span></div>
+            <h3>LeetCode Practice Repository</h3>
+            <p>Maintaining a coding practice repository to organise problem-solving work and build familiarity with algorithmic thinking through regular practice.</p>
+            <div class="tags"><span class="tag">C</span><span class="tag">Algorithms</span><span class="tag">GitHub</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">03 / Skills &amp; Interests</div>
+          <h2 class="section-title">Tools I'm learning to work with.</h2>
+          <p class="section-intro">A snapshot of my current foundations, alongside areas I'd like to explore more deeply.</p>
+        </div>
+        <div class="skills-layout">
+          <div class="panel">
+            <h3>Current technical skills</h3>
+            <div class="skill-chips">
+              <span class="skill-chip">C Programming Fundamentals</span>
+              <span class="skill-chip">Git &amp; GitHub</span>
+              <span class="skill-chip">Visual Studio Code</span>
+              <span class="skill-chip">Code Runner</span>
+              <span class="skill-chip">Prettier</span>
+              <span class="skill-chip">Basic Software Development Workflow</span>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>Areas I want to explore</h3>
+            <div class="skill-chips">
+              <span class="skill-chip interest-chip">Cybersecurity</span>
+              <span class="skill-chip interest-chip">Video Game Development</span>
+              <span class="skill-chip interest-chip">Computer Graphics</span>
+              <span class="skill-chip interest-chip">Technical Arts</span>
+            </div>
+            <p class="note">These are developing interests and learning goals, not claims of professional-level expertise.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">04 / Contact</div>
+          <h2 class="section-title">Let's connect.</h2>
+        </div>
+        <div class="contact-box">
+          <div>
+            <h3 style="font-size:1.45rem;">Souradeep Chakraborty</h3>
+            <div class="muted-small">Computer Science &amp; Engineering · 3rd Semester · Section F</div>
+            <p>I'm always happy to connect with fellow students, developers, and curious people. Feel free to reach out to discuss programming, projects, or ideas to learn together.</p>
+            <div class="socials">
+              <a class="social-link" href="https://github.com/SouradeepC-007" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a class="social-link" href="https://www.linkedin.com/in/souradeep-chakraborty-815035385/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <a class="social-link" href="mailto:" aria-label="Email link placeholder">Email</a>
+            </div>
+          </div>
+          <div class="project-icon" style="width:64px;height:64px;font-size:1.6rem;flex:0 0 auto;">✉</div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container">© 2026 Souradeep Chakraborty · Built with HTML &amp; CSS</div></footer>
+</body>
+</html>
